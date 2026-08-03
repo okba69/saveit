@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "SaveIt — Capture rapide",
+  "version": "0.2.0",
+  "description": "Enregistre l’onglet courant dans votre inbox SaveIt locale.",
+  "permissions": ["tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Enregistrer dans SaveIt",
+    "default_popup": "popup.html"
+  }
+}
