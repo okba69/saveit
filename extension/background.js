@@ -41,21 +41,28 @@ async function captureLink(url, title) {
   const captureTabId = captureTab.id;
   return new Promise((resolve) => {
     let finished = false;
-
-    const finish = async (ok) => {
-      if (finished) return;
-      finished = true;
-      chrome.tabs.onUpdated.removeListener(onUpdated);
-      await closeAfterCapture(captureTabId);
-      resolve({ ok, reason: ok ? undefined : "timeout" });
-    };
+    let timeoutId;
 
     const onUpdated = (updatedTabId, changeInfo) => {
       if (updatedTabId === captureTabId && changeInfo.status === "complete") void finish(true);
     };
 
+    const finish = async (ok) => {
+      if (finished) return;
+      finished = true;
+      clearTimeout(timeoutId);
+      chrome.tabs.onUpdated.removeListener(onUpdated);
+      await closeAfterCapture(captureTabId);
+      resolve({ ok, reason: ok ? undefined : "timeout" });
+    };
+
     chrome.tabs.onUpdated.addListener(onUpdated);
-    setTimeout(() => void finish(false), MAX_WAIT_MS);
+    chrome.tabs.get(captureTabId)
+      .then((tab) => {
+        if (tab.status === "complete") void finish(true);
+      })
+      .catch(() => void finish(false));
+    timeoutId = setTimeout(() => void finish(false), MAX_WAIT_MS);
   });
 }
 
