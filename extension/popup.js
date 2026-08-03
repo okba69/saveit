@@ -1,4 +1,4 @@
-const APP_URL = "http://localhost:3000/";
+const APP_URL = "https://saveit-okba46.vercel.app/";
 
 const titleNode = document.getElementById("title");
 const urlNode = document.getElementById("url");

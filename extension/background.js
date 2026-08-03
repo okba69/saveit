@@ -1,4 +1,4 @@
-const APP_URL = "http://localhost:3000/";
+const APP_URL = "https://saveit-okba46.vercel.app/";
 const CLOSE_DELAY_MS = 900;
 const MAX_WAIT_MS = 8000;
 
